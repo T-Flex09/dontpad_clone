@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { pool } from "./db";
+import padsRouter from "./routes/pads";
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.get("/api/health", async (_req, res) => {
 		});
 	}
 });
+
+app.use("/api/pads", padsRouter);
 
 app.listen(3000, () => {
 	console.log("Backend running on http://localhost:3000");
