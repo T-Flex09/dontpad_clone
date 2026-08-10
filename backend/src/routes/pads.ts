@@ -68,6 +68,12 @@ router.put("/:slug", async (req, res) => {
 		const { slug } = req.params;
 		const { content } = req.body;
 
+		if (!isValidSlug(slug)) {
+			return res.status(400).json({
+				error: "Invalid pad name",
+			});
+		}
+
 		if (typeof content !== "string") {
 			return res.status(400).json({
 				error: "Content must be a string",
