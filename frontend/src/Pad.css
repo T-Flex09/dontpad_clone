@@ -1,0 +1,30 @@
+* {
+	margin: 0;
+}
+
+#Pad {
+	display: flex;
+	width: 100vw;
+	height: auto;
+	flex-direction: column;
+}
+
+#title {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 100vw;
+	height: auto;
+}
+
+h1 {
+	font-size: 2em;
+}
+
+textarea {
+	outline: none;
+	border: none;
+	overflow: auto;
+	resize: none;
+	field-sizing: content;
+}

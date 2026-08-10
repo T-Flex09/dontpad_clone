@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import "./Pad.css";
 
 function Pad() {
 	const { slug } = useParams();
@@ -96,12 +97,17 @@ function Pad() {
 	}
 
 	return (
-		<div>
-			<h1>{slug}</h1>
-			<textarea value={content} onChange={(event) => setContent(event.target.value)} />
-
-			{isSaving && <p>Saving...</p>}
-			{saveError && <p>{saveError}</p>}
+		<div id="Pad">
+			<div id="title">
+				<h1>{slug}</h1>
+				{isSaving && <p>Saving...</p>}
+				{saveError && <p>{saveError}</p>}
+			</div>
+			<textarea
+				autoFocus
+				value={content}
+				onChange={(event) => setContent(event.target.value)}
+			/>
 		</div>
 	);
 }

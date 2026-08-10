@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Home.css";
 
 function Home() {
 	const [slug, setSlug] = useState("");
@@ -40,7 +41,7 @@ function Home() {
 	}
 
 	return (
-		<div>
+		<div id="Home">
 			<h1>Dontpad clone</h1>
 
 			<form onSubmit={handleSubmit}>
@@ -50,8 +51,6 @@ function Home() {
 					onChange={handleChange}
 					placeholder="Enter a pad name"
 				/>
-
-				<button type="submit">Go</button>
 				{error && <p>{error}</p>}
 			</form>
 		</div>
