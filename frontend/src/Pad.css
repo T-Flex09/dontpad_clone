@@ -27,4 +27,5 @@ textarea {
 	overflow: auto;
 	resize: none;
 	field-sizing: content;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
