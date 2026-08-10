@@ -6,7 +6,8 @@ function Pad() {
 	const [content, setContent] = useState("");
 	const [isLoading, setIsLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
-	// const [isSaving, setIsSaving] = useState(false);
+	const [isSaving, setIsSaving] = useState(false);
+	const [saveError, setSaveError] = useState<string | null>(null);
 
 	useEffect(() => {
 		async function loadPad() {
@@ -34,17 +35,49 @@ function Pad() {
 		loadPad();
 	}, [slug]);
 
-	async function savePad() {
-		await fetch(`http://localhost:3000/api/pads/${slug}`, {
-			method: "PUT",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			body: JSON.stringify({
-				content,
-			}),
-		});
+	async function savePad(contentToSave: string) {
+		if (!slug) {
+			return;
+		}
+
+		try {
+			setIsSaving(true);
+			setSaveError(null);
+
+			const response = await fetch(`http://localhost:3000/api/pads/${slug}`, {
+				method: "PUT",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					content: contentToSave,
+				}),
+			});
+
+			if (!response.ok) {
+				throw new Error("Failed to save pad");
+			}
+		} catch (error) {
+			console.error(error);
+			setSaveError("Could not save your changes.");
+		} finally {
+			setIsSaving(false);
+		}
 	}
+
+	useEffect(() => {
+		if (isLoading) {
+			return;
+		}
+
+		const timeout = setTimeout(() => {
+			savePad(content);
+		}, 500);
+
+		return () => {
+			clearTimeout(timeout);
+		};
+	}, [content]);
 
 	if (isLoading) {
 		return (
@@ -66,7 +99,9 @@ function Pad() {
 		<div>
 			<h1>{slug}</h1>
 			<textarea value={content} onChange={(event) => setContent(event.target.value)} />
-			<button onClick={savePad}>Save</button>
+
+			{isSaving && <p>Saving...</p>}
+			{saveError && <p>{saveError}</p>}
 		</div>
 	);
 }
